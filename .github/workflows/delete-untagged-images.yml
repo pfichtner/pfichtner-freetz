@@ -19,3 +19,11 @@ jobs:
         with:
           delete-untagged: true
           older-than: 7 days
+
+      - name: Delete every image older than 2 months
+        uses: dataaxiom/ghcr-cleanup-action@ac45a8c04b1eb4b27974ca79a0a74f344c93664b # v1.3.0
+        with:
+          # Active distros rebuild weekly, so their tags stay <2 months and are kept;
+          # distros removed from the matrix age out and get purged automatically.
+          keep-n-tagged: 0
+          older-than: 2 months
